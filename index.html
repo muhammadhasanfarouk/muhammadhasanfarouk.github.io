@@ -4,190 +4,498 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Muhammad Hasan Farouk | Backend & HPC</title>
+  <title>Muhammad Hasan Farouk | Software, DevOps &amp; HPC</title>
+  <meta name="description"
+    content="Muhammad Hasan Farouk: Software and DevOps engineer and M.Sc. student in Scientific Computing at Cairo University. Backend systems, Linux infrastructure and parallel computing (MPI, OpenMP, CUDA)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Muhammad Hasan Farouk | Software, DevOps &amp; HPC" />
+  <meta property="og:description"
+    content="Backend systems, Linux infrastructure and parallel computing. Cairo University, Faculty of Computing and AI." />
+  <meta property="og:url" content="https://muhammadhasanfarouk.github.io/" />
+  <meta property="og:image" content="https://muhammadhasanfarouk.github.io/images/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://muhammadhasanfarouk.github.io/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Muhammad Hasan Farouk",
+    "alternateName": "Mohamed Hassan Farouk Mohamed Hussein",
+    "url": "https://muhammadhasanfarouk.github.io/",
+    "image": "https://muhammadhasanfarouk.github.io/images/profile.jpg",
+    "jobTitle": "Software and DevOps Engineer",
+    "address": { "@type": "PostalAddress", "addressLocality": "Giza", "addressCountry": "EG" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Cairo University" },
+    "knowsAbout": ["High-performance computing", "MPI", "OpenMP", "CUDA", "Linux", "Java", "Spring Boot", "Python", "FastAPI", "Docker"],
+    "sameAs": [
+      "https://github.com/muhammadhasanfarouk",
+      "https://www.linkedin.com/in/muhammadhasanfarouk",
+      "https://codeforces.com/profile/muhammadhasanx"
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="style.css" />
-  <link rel="icon" href="images/favicon.ico">
-  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="icon" href="images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
   <link rel="apple-touch-icon" href="images/favicon.png">
+  <meta name="theme-color" content="#000000" />
+  <script>(function(){var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('theme')==='light'){d.setAttribute('data-theme','light');}}catch(e){}})();</script>
+  <!-- Privacy-friendly visitor counts (no cookies). Dashboard: https://muhammadhasanfarouk.goatcounter.com -->
+  <script data-goatcounter="https://muhammadhasanfarouk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 
 <body>
 
   <header class="hdr">
     <div class="hdr-in">
-      <div class="logo">
-        <span>ⲘHF.</span>
-      </div>
-      <nav class="hdr-nav">
-        <a href="index.html" class="hdr-link active">Home</a>
-        <a href="hpc.html" class="hdr-link">Scientific Computing</a>
+      <a href="index.html" class="logo" aria-label="Home">ⲘHF.</a>
+      <nav class="hdr-nav" aria-label="Main">
+        <a href="index.html" class="hdr-link active" aria-current="page">Home</a>
+        <a href="hpc.html" class="hdr-link">HPC</a>
+        <a href="notes.html" class="hdr-link">Notes</a>
+        <a href="files/resume.pdf" class="hdr-link" target="_blank" rel="noopener">Resume</a>
       </nav>
       <div class="hdr-right">
-        <a href="https://github.com/muhammadhasanfarouk" target="_blank" class="ver"><span
+        <a href="https://github.com/muhammadhasanfarouk" target="_blank" rel="noopener" class="ver"><span
             class="ver-dot"></span>GitHub</a>
-        <a href="https://www.linkedin.com/in/muhammad-hasan-647370326" target="_blank" class="ver"><span
+        <a href="https://www.linkedin.com/in/muhammadhasanfarouk" target="_blank" rel="noopener" class="ver"><span
             class="ver-dot"></span>LinkedIn</a>
+        <button type="button" class="ver kbd-btn" data-cmdk aria-label="Open the command menu"><kbd>Ctrl K</kbd></button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch between light and dark theme"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
       </div>
     </div>
+    <div class="progress" aria-hidden="true"></div>
   </header>
 
-  <section class="hero">
-    <div class="hero-halo"></div>
-    <div class="hero-art">
-      <img src="images/profile.jpg" alt="Muhammad Hasan Farouk" class="art-gray" />
-      <img src="images/profile.jpg" alt="Muhammad Hasan Farouk" class="art-color" />
-    </div>
-    <div class="hero-in">
-      <h1 class="hero-id">Muhammad<br>Hasan<br>Farouk</h1>
-      <p class="hero-handle mono">Backend Engineer &bull; HPC Specialist &bull; Systems Architect</p>
-
-      <div class="hero-cta">
-        <a href="mailto:muhammadhasanfarouk@gmail.com" class="btn v-solid">Email Me</a>
-        <a href="files/resume.pdf" target="_blank" class="btn v-outline">Resume</a>
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-halo"></div>
+      <div class="hero-art" aria-hidden="true">
+        <img src="images/profile.jpg" alt="" class="art-gray" />
+        <img src="images/profile.jpg" alt="" class="art-color" />
       </div>
-    </div>
-  </section>
+      <div class="hero-in">
+        <p class="eyebrow">Giza, Egypt &middot; open to roles and graduate study abroad</p>
+        <h1 class="hero-id">Muhammad <br>Hasan <br>Farouk</h1>
+        <p class="hero-handle mono">Software &amp; DevOps Engineer &middot; HPC &middot; M.Sc. Scientific Computing</p>
 
-  <section class="what scroll-animate">
-    <div class="what-body">
-      <h2 class="what-stmt">Bridging scalable software infrastructure with high-performance and low-level computing.
-      </h2>
-      <div class="what-lede">
-        <p>Computer Science graduate and Master’s student in <strong>Scientific Computing</strong> at Cairo University,
-          specializing in <strong>High-Performance Computing</strong>, <strong>Backend Engineering</strong>, and
-          <strong>GPU Computing</strong>.</p>
-        <p>My work focuses on building reliable, high-throughput software and distributed systems, with hands-on
-          experience across <strong>C/C++</strong>, <strong>CUDA</strong>, <strong>MPI</strong>,
-          <strong>OpenMP</strong>, <strong>Java</strong>, and <strong>Linux</strong>.</p>
-      </div>
-
-  </section>
-
-  <section class="extras scroll-animate">
-    <p class="extras-lede">Technical Projects</p>
-
-    <div class="grid">
-      <article class="card scroll-animate">
-        <div class="card__head">
-          <span class="card__idx">01</span>
-          <h3 class="card__title">Yaqazah - Driver Monitoring</h3>
-          <span class="tag highlight">Graduation Project</span>
+        <div class="hero-cta">
+          <a href="mailto:muhammadhasanfarouk@gmail.com" class="btn v-solid">Email Me</a>
+          <a href="files/resume.pdf" target="_blank" rel="noopener" class="btn v-outline">Resume</a>
+          <a href="hpc.html" class="btn v-outline">HPC Profile &rarr;</a>
         </div>
-        <p class="card__lede">Architected backend for real-time driver drowsiness prediction. Scalable RESTful API using
-          Spring Boot, PostgreSQL, and Redis.</p>
-        <div class="hero-cta" style="margin-top: auto;">
-          <a href="https://github.com/YAQAZA/Yaqazah" target="_blank" class="btn v-outline">View Repository</a>
-        </div>
-      </article>
 
-      <article class="card scroll-animate">
-        <div class="card__head">
-          <span class="card__idx">02</span>
-          <h3 class="card__title">LMS API Infrastructure</h3>
-          <span class="tag">Spring Boot</span>
-        </div>
-        <p class="card__lede">Engineered a scalable REST API. Implemented stateless JWT auth and @Cacheable strategy to
-          reduce DB load.</p>
-        <div class="hero-cta" style="margin-top: auto;">
-          <a href="https://github.com/muhammadhasanfarouk/Learning-Management-System" target="_blank"
-            class="btn v-outline">View Repository</a>
-        </div>
-      </article>
-
-
-
-      <article class="card scroll-animate">
-        <div class="card__head">
-          <span class="card__idx">05</span>
-          <h3 class="card__title">Scientific Computing</h3>
-          <span class="tag highlight">Specialization</span>
-        </div>
-        <p class="card__lede">Explore my nomination for the INFN International School and my R&D work optimizing the
-          HiPer-FC Cluster.</p>
-        <div class="hero-cta" style="margin-top: auto;">
-          <a href="hpc.html" class="btn v-solid">Explore HPC Profile &rarr;</a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="phil scroll-animate">
-    <div class="panel">
-      <div>
-        <span class="panel-num">Volunteering</span>
-        <h2 class="panel-h">Egyptian Red Crescent</h2>
-        <div class="panel-lede">
-          <p>Supported Egypt’s nationwide COVID-19 vaccination campaign. Assisted medical teams and managed patient flow
-            for thousands of individuals, developing strong crisis management and communication skills.</p>
-          <p class="mono" style="font-size: 0.8rem; color: var(--ink-faint); margin-top: 1rem;">Sep 2022 &ndash; Jan
-            2023</p>
+        <div class="hero-vitals" role="list">
+          <div class="vital" role="listitem">
+            <span class="vital__n">A+</span>
+            <span class="vital__l">HPC &amp; Computer Architecture courses</span>
+          </div>
+          <div class="vital" role="listitem">
+            <span class="vital__n" data-count="5.6" data-dec="1" data-suffix="&times;">5.6&times;</span>
+            <span class="vital__l">MPI + OpenMP speedup, measured</span>
+          </div>
+          <div class="vital" role="listitem">
+            <span class="vital__n">2026</span>
+            <span class="vital__l">INFN&ndash;SESAME school, fully funded</span>
+          </div>
         </div>
       </div>
-      <img src="images/volunteer.jpeg" alt="Egyptian Red Crescent Volunteering" class="panel-art zoomable-img"
-        onclick="openLightbox(this)" />
-    </div>
-  </section>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="sec scroll-animate" id="about">
+      <div class="what-body">
+        <h2 class="what-stmt">From REST APIs and container deployments to MPI jobs on a research cluster.</h2>
+        <div class="what-lede">
+          <p>I graduated in Computer Science from the <strong>Faculty of Computing and AI, Cairo University</strong>
+            in 2026 and I am now an M.Sc. student in <strong>Scientific Computing</strong> there, while working as a
+            <strong>Software and DevOps Engineer</strong> at an early-stage startup.</p>
+          <p>On the software side I work with Java / Spring Boot, Python / FastAPI, PostgreSQL, Redis and Docker. On the
+            HPC side I have worked on a university research cluster (Rocky Linux, MPI, OpenMP, Slurm) and with CUDA and
+            profiling at the INFN&ndash;SESAME school.</p>
+          <a href="hpc.html" class="txt-link">Read the HPC profile &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="sec scroll-animate" id="experience">
+      <div class="sec-head">
+        <div>
+          <span class="sec-label">Experience</span>
+          <h2 class="sec-h">Where I have worked</h2>
+        </div>
+      </div>
+
+      <ol class="tl">
+        <li class="tl-item">
+          <span class="tl-date">Oct 2026 &ndash; present</span>
+          <div>
+            <h3 class="tl-title">Software and DevOps Engineer</h3>
+            <p class="tl-org">QuantaCrypto (early-stage startup) &middot; Egypt</p>
+            <div class="tl-body">
+              <p>A cryptography discovery platform for post-quantum readiness: it finds weak and quantum-vulnerable
+                keys, certificates and algorithms in an organisation's systems and checks them against the NIST
+                post-quantum standards (FIPS 203&ndash;205).</p>
+            </div>
+            <ul class="bul">
+              <li>Reworked the export of the cryptographic bill of materials in the open <strong>CycloneDX 1.6</strong>
+                format, mapping each algorithm to its NIST post-quantum security level and a quantum-safe replacement,
+                with schema validation and automated tests.</li>
+              <li>Built product features end to end across a <strong>FastAPI</strong> REST API, background workers,
+                <strong>PostgreSQL</strong> schema migrations and a <strong>React / TypeScript</strong> interface.</li>
+              <li>Worked on the <strong>Docker Compose</strong> deployment and its installer, with integration tests
+                that check a running deployment (container health, non-root users, restart policy).</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span>
+              <span class="tag">React / TS</span><span class="tag">Docker Compose</span><span class="tag">CI</span>
+            </div>
+          </div>
+        </li>
+
+        <li class="tl-item">
+          <span class="tl-date">31 Jan &ndash; 6 Feb 2026</span>
+          <div>
+            <h3 class="tl-title">INFN&ndash;SESAME Efficient Scientific Computing School</h3>
+            <p class="tl-org">INFN, SESAME and ASREN &middot; Allan, Jordan &middot; fully funded</p>
+            <div class="tl-body">
+              <p>Selected for a fully funded place. 25 lecture hours and 8 hands-on hours on an INFN-CNAF cluster
+                covering MPI, Intel TBB, CUDA, vectorisation and profiling; passed the final examination.</p>
+            </div>
+            <a href="hpc.html#infn" class="txt-link tl-more">Details &amp; certificate &rarr;</a>
+          </div>
+        </li>
+
+        <li class="tl-item">
+          <span class="tl-date">Jul 2025 &ndash; Sep 2025</span>
+          <div>
+            <h3 class="tl-title">HPC R&amp;D Intern &middot; HiPer-FC cluster</h3>
+            <p class="tl-org">HPC R&amp;D Lab, FCAI, Cairo University &middot; supervisor: Dr. Ahmed Shawky Moussa</p>
+            <ul class="bul">
+              <li>Helped rebuild the lab's research cluster from five standalone workstations: deployed
+                <strong>Rocky Linux</strong> across the nodes and configured SSH-based automation and
+                <strong>MPI / OpenMP</strong> environments for parallel jobs.</li>
+              <li>After the internship, kept working with the team on three new servers with <strong>xCAT</strong>,
+                <strong>FreeIPA</strong>, <strong>Slurm</strong> and <strong>EasyBuild</strong>.</li>
+            </ul>
+            <a href="hpc.html#hiperfc" class="txt-link tl-more">Details &amp; certificate &rarr;</a>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="sec scroll-animate" id="projects">
+      <div class="sec-head">
+        <div>
+          <span class="sec-label">Projects</span>
+          <h2 class="sec-h">Selected work</h2>
+        </div>
+        <a href="https://github.com/muhammadhasanfarouk" target="_blank" rel="noopener" class="txt-link">All
+          repositories on GitHub &rarr;</a>
+      </div>
+
+      <div class="grid">
+        <article class="card card--feature scroll-animate">
+          <div class="feature-body">
+          <div class="card__head">
+            <span class="card__idx">01</span>
+            <h3 class="card__title">Yaqazah &middot; Driver Monitoring</h3>
+            <span class="tag highlight">Graduation project &middot; A+</span>
+          </div>
+          <p class="card__lede">Real-time driver drowsiness and distraction monitoring on a smartphone, built by a team
+            of five. I built the core of the <strong>Spring Boot</strong> backend: JWT authentication, role-based
+            access control and API keys, PostgreSQL, and Redis caching for analytics endpoints
+            (<strong>2&ndash;4&nbsp;ms</strong> per cache hit vs 15&ndash;35&nbsp;ms per database query), deployed on
+            Microsoft Azure.</p>
+          <div class="tags">
+            <span class="tag">Java 21</span><span class="tag">Spring Boot</span><span class="tag">PostgreSQL</span>
+            <span class="tag">Redis</span><span class="tag">Azure</span>
+          </div>
+          <div class="card__links">
+            <a href="https://github.com/YAQAZA/Yaqazah" target="_blank" rel="noopener" class="btn v-outline">Repository</a>
+          </div>
+          </div>
+          <figure class="feature-art">
+            <img src="images/grad_team.jpg" alt="Muhammad with Yaqazah teammates in front of the faculty emblem"
+              class="zoomable-img" loading="lazy" />
+            <figcaption class="caption">With teammates from the Yaqazah team</figcaption>
+          </figure>
+        </article>
+      </div>
+
+      <div class="grid grid--3">
+
+        <article class="card scroll-animate">
+          <div class="card__head">
+            <span class="card__idx">02</span>
+            <h3 class="card__title">Parallel Image Processing</h3>
+            <span class="tag highlight">HPC</span>
+          </div>
+          <p class="card__lede">Image operations in sequential C and as a hybrid <strong>MPI + OpenMP</strong> version
+            (row blocks across MPI ranks, OpenMP threads inside each). Benchmarked on an 8-core CPU: up to
+            <strong>5.6&times;</strong> faster on 1K&times;1K images and 2.3&times; on 10K&ndash;20K images; a reversed
+            loop order made runs 2.3&ndash;2.9&times; slower because of poor cache locality.</p>
+          <div class="tags">
+            <span class="tag">C</span><span class="tag">MPI</span><span class="tag">OpenMP</span>
+            <span class="tag">Benchmarking</span>
+          </div>
+          <div class="card__links">
+            <a href="https://github.com/muhammadhasanfarouk/Image-Parallel-Processing" target="_blank" rel="noopener"
+              class="btn v-outline">Repository</a>
+            <a href="hpc.html#benchmarks" class="btn v-outline">Benchmarks &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card scroll-animate">
+          <div class="card__head">
+            <span class="card__idx">03</span>
+            <h3 class="card__title">Learning Management System API</h3>
+          </div>
+          <p class="card__lede">REST API for managing online courses and assessments, with stateless
+            <strong>JWT</strong> authentication and Spring <strong>@Cacheable</strong> caching to avoid repeated
+            database reads.</p>
+          <div class="tags">
+            <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Spring Security</span>
+            <span class="tag">JPA</span>
+          </div>
+          <div class="card__links">
+            <a href="https://github.com/muhammadhasanfarouk/Learning-Management-System" target="_blank" rel="noopener"
+              class="btn v-outline">Repository</a>
+          </div>
+        </article>
+
+        <article class="card scroll-animate">
+          <div class="card__head">
+            <span class="card__idx">04</span>
+            <h3 class="card__title">Data Compression Algorithms</h3>
+          </div>
+          <p class="card__lede">Java implementations of three classic lossless compression algorithms:
+            <strong>Huffman coding</strong>, <strong>LZW</strong> and <strong>LZ77</strong>, each encoding and
+            decoding its input.</p>
+          <div class="tags">
+            <span class="tag">Java</span><span class="tag">Algorithms</span><span class="tag">Information theory</span>
+          </div>
+          <div class="card__links">
+            <a href="https://github.com/muhammadhasanfarouk/Huffman-Coding" target="_blank" rel="noopener"
+              class="btn v-outline">Huffman</a>
+            <a href="https://github.com/muhammadhasanfarouk/LZW" target="_blank" rel="noopener"
+              class="btn v-outline">LZW</a>
+            <a href="https://github.com/muhammadhasanfarouk/LZ77" target="_blank" rel="noopener"
+              class="btn v-outline">LZ77</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="gh" id="gh-activity" hidden>
+        <div class="gh-head">
+          <span class="sec-label" style="margin: 0;">Recently on GitHub</span>
+          <a href="https://github.com/muhammadhasanfarouk?tab=repositories" target="_blank" rel="noopener"
+            class="txt-link">All repositories &rarr;</a>
+        </div>
+        <div class="gh-list"></div>
+      </div>
+    </section>
+
+    <!-- ============ PROBLEM SOLVING ============ -->
+    <section class="sec scroll-animate" id="problem-solving">
+      <div class="ps">
+        <div>
+          <span class="sec-label">Problem solving</span>
+          <h2 class="sec-h">I love problem solving.</h2>
+          <p class="ps-lede">Algorithm problems are what I do for fun. I work through the NeetCode list and practise
+            on LeetCode, CSES and Codeforces, with my favourite topics being <strong>graphs</strong>,
+            <strong>trees</strong> and <strong>dynamic programming</strong>.</p>
+        </div>
+        <div class="ps-links">
+          <a class="ps-feature" href="https://github.com/muhammadhasanfarouk/neetcode-submissions" target="_blank"
+            rel="noopener">
+            <span class="ps-feature-label mono">GitHub repository</span>
+            <span class="ps-feature-title">NeetCode solutions in C++</span>
+            <span class="ps-feature-desc">My solutions to problems from the NeetCode list, organised by topic: graphs,
+              trees, dynamic programming and more.</span>
+            <span class="ps-feature-cta">View repository &rarr;</span>
+          </a>
+          <a class="ps-link" href="https://leetcode.com/u/muhammadhasanx/" target="_blank" rel="noopener">
+            <span class="ps-name">LeetCode</span><span class="ps-handle mono">muhammadhasanx</span><span
+              class="ps-arrow">&rarr;</span></a>
+          <div class="ps-link ps-link--static">
+            <span class="ps-name">CSES Problem Set</span><span class="ps-handle mono">muhammadhasanx</span><span
+              class="ps-arrow"></span></div>
+          <a class="ps-link" href="https://codeforces.com/profile/muhammadhasanx" target="_blank" rel="noopener">
+            <span class="ps-name">Codeforces</span><span class="ps-handle mono">muhammadhasanx</span><span
+              class="ps-arrow">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="sec scroll-animate" id="skills">
+      <div class="sec-head">
+        <div>
+          <span class="sec-label">Skills</span>
+          <h2 class="sec-h">Tools I work with</h2>
+        </div>
+      </div>
+      <div class="skills">
+        <div class="skill-col">
+          <h3 class="skill-h">Languages</h3>
+          <ul>
+            <li>Java</li>
+            <li>Python</li>
+            <li>C / C++</li>
+            <li>SQL</li>
+            <li>TypeScript</li>
+            <li>Bash</li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <h3 class="skill-h">Backend &amp; data</h3>
+          <ul>
+            <li>Spring Boot / Security</li>
+            <li>JPA / Hibernate</li>
+            <li>FastAPI, SQLAlchemy</li>
+            <li>PostgreSQL, Redis</li>
+            <li>REST, JWT, OpenAPI</li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <h3 class="skill-h">Infrastructure</h3>
+          <ul>
+            <li>Linux (Rocky, Fedora)</li>
+            <li>Docker / Compose</li>
+            <li>Git, GitHub, CI</li>
+            <li>Microsoft Azure</li>
+            <li>SSH</li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <h3 class="skill-h">HPC &amp; parallel</h3>
+          <ul>
+            <li>MPI, OpenMP</li>
+            <li>CUDA, Intel TBB</li>
+            <li>Slurm, xCAT</li>
+            <li>FreeIPA, EasyBuild</li>
+            <li>Profiling</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EDUCATION ============ -->
+    <section class="sec scroll-animate" id="education">
+      <div class="sec-head">
+        <div>
+          <span class="sec-label">Education</span>
+          <h2 class="sec-h">Cairo University</h2>
+        </div>
+      </div>
+      <div class="edu">
+        <div class="edu-item">
+          <span class="tl-date">Sep 2026 &ndash; present</span>
+          <h3 class="tl-title">M.Sc. in Scientific Computing</h3>
+          <p class="tl-org">Cairo University</p>
+          <p>Focus: HPC, parallel computing and GPU programming.</p>
+        </div>
+        <div class="edu-item">
+          <span class="tl-date">Sep 2022 &ndash; 2026</span>
+          <h3 class="tl-title">B.Sc. in Computer Science</h3>
+          <p class="tl-org">Faculty of Computing and AI, Cairo University &middot; GPA 3.36 / 4.00 &middot; taught in
+            English</p>
+          <p>A+ in High Performance Computing, Computer Organization and Architecture, and the graduation project.</p>
+        </div>
+      </div>
+
+      <div class="campus">
+        <figure class="campus-item">
+          <img src="images/campus_dome.jpg" alt="Cairo University's main building with its dome and clock tower"
+            class="zoomable-img" loading="lazy" style="object-position: center 40%;" />
+          <figcaption>The dome and clock tower</figcaption>
+        </figure>
+        <figure class="campus-item">
+          <img src="images/campus_rotunda.jpg" alt="A rotunda building and statue on the Cairo University campus"
+            class="zoomable-img" loading="lazy" />
+          <figcaption>Cairo University campus</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ VOLUNTEERING ============ -->
+    <section class="sec scroll-animate" id="volunteering">
+      <div class="panel">
+        <div>
+          <span class="sec-label">Volunteering &middot; Sep 2022 &ndash; Jan 2023</span>
+          <h2 class="panel-h">Egyptian Red Crescent</h2>
+          <div class="panel-lede">
+            <p>Supported Egypt's nationwide COVID-19 vaccination campaign: assisted medical teams and managed patient
+              flow for thousands of people, which built my crisis-management and communication skills.</p>
+          </div>
+        </div>
+        <img src="images/volunteer.jpeg" alt="Volunteering with the Egyptian Red Crescent"
+          class="panel-art panel-art--natural zoomable-img" loading="lazy" />
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="sec scroll-animate" id="contact">
+      <div class="band">
+        <div>
+          <h2 class="band-h">Let's talk</h2>
+          <p>I am open to early-career roles in backend, DevOps / infrastructure and HPC engineering, and to graduate
+            study in HPC and scientific computing.</p>
+        </div>
+        <div class="hero-cta">
+          <a href="mailto:muhammadhasanfarouk@gmail.com" class="btn v-solid">Email Me</a>
+          <a href="https://www.linkedin.com/in/muhammadhasanfarouk" target="_blank" rel="noopener"
+            class="btn v-outline">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer class="ftr">
     <div class="ftr-top">
       <div>
-        <p class="ftr-tag">Backend Engineer &bull; HPC Specialist</p>
+        <p class="ftr-tag">Muhammad Hasan Farouk</p>
+        <p class="ftr-sub">Software &amp; DevOps Engineer &middot; HPC &middot; Giza, Egypt</p>
       </div>
       <div class="ftr-cols">
         <div class="ftr-col">
           <p class="ftr-head">Navigation</p>
           <ul>
             <li><a href="index.html" class="ftr-link">Home</a></li>
-            <li><a href="hpc.html" class="ftr-link">Scientific Computing</a></li>
-            <li><a href="files/resume.pdf" class="ftr-link" target="_blank">Resume</a></li>
+            <li><a href="hpc.html" class="ftr-link">HPC &amp; Scientific Computing</a></li>
+            <li><a href="notes.html" class="ftr-link">Notes</a></li>
+            <li><a href="files/resume.pdf" class="ftr-link" target="_blank" rel="noopener">Resume (PDF)</a></li>
           </ul>
         </div>
         <div class="ftr-col">
-          <p class="ftr-head">Socials</p>
+          <p class="ftr-head">Contact</p>
           <ul>
-            <li><a href="https://github.com/muhammadhasanfarouk" target="_blank" class="ftr-link">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/muhammad-hasan-647370326" target="_blank"
-                class="ftr-link">LinkedIn</a></li>
             <li><a href="mailto:muhammadhasanfarouk@gmail.com" class="ftr-link">Email</a></li>
+            <li><a href="https://github.com/muhammadhasanfarouk" target="_blank" rel="noopener"
+                class="ftr-link">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/muhammadhasanfarouk" target="_blank" rel="noopener"
+                class="ftr-link">LinkedIn</a></li>
           </ul>
         </div>
       </div>
     </div>
     <div class="ftr-bottom">
-      <p class="mono">&copy; 2025 Muhammad Hasan Farouk</p>
+      <p class="mono">&copy; <span data-year>2026</span> Muhammad Hasan Farouk</p>
+      <p class="mono">Press <kbd>Ctrl K</kbd> to jump anywhere</p>
     </div>
   </footer>
 
-  <div id="lightbox" onclick="closeLightbox()">
-    <img id="lightbox-img" src="" alt="Full Screen View">
+  <div id="lightbox" role="dialog" aria-label="Image viewer">
+    <img id="lightbox-img" src="" alt="">
   </div>
 
-  <script>
-    function openLightbox(element) {
-      const lightbox = document.getElementById('lightbox');
-      const lightboxImg = document.getElementById('lightbox-img');
-
-      lightboxImg.src = element.src;
-      lightbox.style.display = 'flex';
-    }
-
-    function closeLightbox() {
-      document.getElementById('lightbox').style.display = 'none';
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in-view');
-        }
-      });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.scroll-animate').forEach((el) => {
-      observer.observe(el);
-    });
-  </script>
-
+  <script src="script.js"></script>
 </body>
 
 </html>

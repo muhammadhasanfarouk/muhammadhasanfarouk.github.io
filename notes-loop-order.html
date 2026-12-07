@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why reversing two loops made my code 2.9× slower | Muhammad Hasan Farouk</title>
+  <meta name="description" content="Swapping two nested loops in C made an image-processing benchmark 2.3 to 2.9 times slower. Row-major memory, cache lines and what the MPI + OpenMP results show." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Why reversing two loops made my code 2.9× slower | Muhammad Hasan Farouk" />
+  <meta property="og:description" content="Swapping two nested loops in C made an image-processing benchmark 2.3 to 2.9 times slower. Row-major memory, cache lines and what the MPI + OpenMP results show." />
+  <meta property="og:url" content="https://muhammadhasanfarouk.github.io/notes-loop-order.html" />
+  <meta property="og:image" content="https://muhammadhasanfarouk.github.io/images/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://muhammadhasanfarouk.github.io/notes-loop-order.html" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="apple-touch-icon" href="images/favicon.png">
+  <meta name="theme-color" content="#000000" />
+  <script>(function(){var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('theme')==='light'){d.setAttribute('data-theme','light');}}catch(e){}})();</script>
+  <!-- Privacy-friendly visitor counts (no cookies). Dashboard: https://muhammadhasanfarouk.goatcounter.com -->
+  <script data-goatcounter="https://muhammadhasanfarouk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+
+  <header class="hdr">
+    <div class="hdr-in">
+      <a href="index.html" class="logo" aria-label="Home">ⲘHF.</a>
+      <nav class="hdr-nav" aria-label="Main">
+        <a href="index.html" class="hdr-link">Home</a>
+        <a href="hpc.html" class="hdr-link">HPC</a>
+        <a href="notes.html" class="hdr-link active" aria-current="page">Notes</a>
+        <a href="files/resume.pdf" class="hdr-link" target="_blank" rel="noopener">Resume</a>
+      </nav>
+      <div class="hdr-right">
+        <a href="https://github.com/muhammadhasanfarouk" target="_blank" rel="noopener" class="ver"><span
+            class="ver-dot"></span>GitHub</a>
+        <a href="https://www.linkedin.com/in/muhammadhasanfarouk" target="_blank" rel="noopener" class="ver"><span
+            class="ver-dot"></span>LinkedIn</a>
+        <button type="button" class="ver kbd-btn" data-cmdk aria-label="Open the command menu"><kbd>Ctrl K</kbd></button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch between light and dark theme"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      </div>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <article class="article">
+      <p class="article-meta">December 2026 &middot; 6 min read &middot; C, MPI, OpenMP</p>
+      <h1>Why reversing two loops made my code 2.9&times; slower</h1>
+      <p class="lede">In my image-processing project I swapped the order of two nested loops. The program did exactly
+        the same work and produced the same output, but it ran 2.3 to 2.9 times slower. This note explains what
+        changed, and what I think causes it.</p>
+
+      <h2>The setup</h2>
+      <p>The project applies simple operations to images (brightness, blending two images, colour to greyscale) in
+        sequential C and in a hybrid MPI + OpenMP version. Each image is a 2D C array, <code>int (*image)[cols]</code>.
+        C stores 2D arrays <strong>row by row</strong>: all of row 0, then all of row 1, and so on. A 20,000 &times;
+        20,000 image of <code>int</code> pixels is 20,000 rows of 80,000 bytes each, about 1.6&nbsp;GB.</p>
+      <p>This is the brightness function in the normal version (<code>image.c</code>):</p>
+<pre><code>for (int i = 0; i &lt; rows; i++)        // row
+    for (int j = 0; j &lt; cols; j++)    // column, innermost
+        if (image[i][j] &lt; 255)
+            image[i][j] += 1;</code></pre>
+      <p>And this is the reversed version (<code>image2.c</code>). The only change is which loop is on the inside:</p>
+<pre><code>for (int j = 0; j &lt; cols; j++)        // column
+    for (int i = 0; i &lt; rows; i++)    // row, innermost
+        if (image[i][j] &lt; 255)
+            image[i][j] += 1;</code></pre>
+      <p>Both visit every pixel exactly once and give the same result.</p>
+
+      <h2>The results</h2>
+      <p>20K &times; 20K image, median of five runs, timed inside the program (<code>MPI_Wtime</code> with
+        <code>MPI_MAX</code> across ranks for the parallel runs). Parallel rows are MPI ranks &times; OpenMP threads per
+        rank, on an 8-core / 16-thread laptop CPU.</p>
+      <table>
+        <thead>
+          <tr><th>Configuration</th><th class="num">Normal order</th><th class="num">Reversed</th><th class="num">Slowdown</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Sequential</td><td class="num">1,742 ms</td><td class="num">3,983 ms</td><td class="num">2.29&times;</td></tr>
+          <tr><td>8 &times; 2</td><td class="num">768 ms</td><td class="num">2,194 ms</td><td class="num">2.86&times;</td></tr>
+          <tr><td>8 &times; 4</td><td class="num">769 ms</td><td class="num">2,136 ms</td><td class="num">2.78&times;</td></tr>
+          <tr><td>8 &times; 6</td><td class="num">769 ms</td><td class="num">2,020 ms</td><td class="num">2.63&times;</td></tr>
+          <tr><td>8 &times; 8</td><td class="num">770 ms</td><td class="num">1,996 ms</td><td class="num">2.59&times;</td></tr>
+          <tr><td>8 &times; 10</td><td class="num">771 ms</td><td class="num">1,961 ms</td><td class="num">2.54&times;</td></tr>
+        </tbody>
+      </table>
+      <p>You can explore every configuration in the <a href="hpc.html#benchmarks" class="txt-link">interactive
+          chart</a>.</p>
+
+      <h2>Why the order matters</h2>
+      <p>The CPU does not read memory one number at a time. It reads <strong>cache lines</strong> of 64 bytes, which
+        hold 16 <code>int</code> pixels.</p>
+      <ul>
+        <li><strong>Normal order:</strong> <code>image[i][j]</code> and <code>image[i][j+1]</code> sit next to each
+          other in memory. One cache line brings in 16 pixels, so the next 15 accesses are already in cache. The
+          access pattern is a simple stream, which the hardware prefetcher can predict and load ahead of time.</li>
+        <li><strong>Reversed order:</strong> <code>image[i][j]</code> and <code>image[i+1][j]</code> are 80,000 bytes
+          apart. Every access lands on a different cache line and uses only 4 of its 64 bytes. Each step also lands
+          on a different 4&nbsp;KB memory page, which adds pressure on the TLB, the cache the CPU uses to translate
+          addresses.</li>
+      </ul>
+      <p>Why only about 2&ndash;3&times; and not much worse? My explanation: when the reversed loop moves on to
+        column <code>j+1</code>, it needs the same cache lines it loaded for column <code>j</code>. One column sweep
+        touches 20,000 lines, about 1.28&nbsp;MB. That is too much for this CPU's 512&nbsp;KB L2 cache per core, but
+        it fits in the 16&nbsp;MB L3 cache, so those lines are probably still there. The reversed loop pays for L3
+        trips instead of fast L1 hits, which is slow but not catastrophic.</p>
+      <p class="callout">I have not measured cache misses yet. The explanation above fits the numbers, but the next
+        step is to confirm it with hardware counters (<code>perf stat</code>).</p>
+
+      <h2>Why the parallel version suffered more</h2>
+      <p>The sequential slowdown is 2.29&times;; the parallel ones are 2.54&ndash;2.86&times;. In the reversed
+        parallel code, <code>#pragma omp parallel for</code> sits on the column loop, so OpenMP splits the
+        <em>columns</em> between threads, and each thread walks down its rank's 2,500 rows. Two possible reasons, both
+        still to be measured:</p>
+      <ul>
+        <li>Many threads doing strided accesses at the same time compete for the shared L3 cache and for memory
+          bandwidth, so memory becomes the bottleneck sooner.</li>
+        <li>16 neighbouring pixels share one cache line, so at the edge of each thread's block of columns two threads
+          can write to the same line (false sharing), which forces the line to move between cores.</li>
+      </ul>
+      <p>The normal-order results point the same way: at 20K &times; 20K every parallel configuration finishes in
+        767&ndash;771&nbsp;ms, whether it uses 16 or 80 threads. That suggests the run is limited by memory, not by
+        the number of threads.</p>
+
+      <h2>What I take from it</h2>
+      <ul>
+        <li>In C, keep the innermost loop on the last index, the one that is contiguous in memory.</li>
+        <li>Parallelism does not fix a bad access pattern; it can make it worse.</li>
+        <li>Next experiments: count cache misses with <code>perf</code>, measure memory bandwidth with STREAM, and
+          write the CUDA version, where the same question becomes memory coalescing.</li>
+      </ul>
+
+      <div class="article-foot">
+        <a href="https://github.com/muhammadhasanfarouk/Image-Parallel-Processing" target="_blank" rel="noopener"
+          class="txt-link">Code and full results on GitHub &rarr;</a>
+        <a href="notes.html" class="txt-link">&larr; All notes</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="ftr">
+    <div class="ftr-top">
+      <div>
+        <p class="ftr-tag">Muhammad Hasan Farouk</p>
+        <p class="ftr-sub">Software &amp; DevOps Engineer &middot; HPC &middot; Giza, Egypt</p>
+      </div>
+      <div class="ftr-cols">
+        <div class="ftr-col">
+          <p class="ftr-head">Navigation</p>
+          <ul>
+            <li><a href="index.html" class="ftr-link">Home</a></li>
+            <li><a href="hpc.html" class="ftr-link">HPC &amp; Scientific Computing</a></li>
+            <li><a href="notes.html" class="ftr-link">Notes</a></li>
+            <li><a href="files/resume.pdf" class="ftr-link" target="_blank" rel="noopener">Resume (PDF)</a></li>
+          </ul>
+        </div>
+        <div class="ftr-col">
+          <p class="ftr-head">Contact</p>
+          <ul>
+            <li><a href="mailto:muhammadhasanfarouk@gmail.com" class="ftr-link">Email</a></li>
+            <li><a href="https://github.com/muhammadhasanfarouk" target="_blank" rel="noopener"
+                class="ftr-link">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/muhammadhasanfarouk" target="_blank" rel="noopener"
+                class="ftr-link">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="ftr-bottom">
+      <p class="mono">&copy; <span data-year>2026</span> Muhammad Hasan Farouk</p>
+      <p class="mono">Press <kbd>Ctrl K</kbd> to jump anywhere</p>
+    </div>
+  </footer>
+
+  <div id="lightbox" role="dialog" aria-label="Image viewer">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

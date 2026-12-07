@@ -4,161 +4,350 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Scientific Computing & HPC &ndash; Muhammad Hasan Farouk</title>
+  <title>HPC &amp; Scientific Computing | Muhammad Hasan Farouk</title>
+  <meta name="description"
+    content="HPC profile of Muhammad Hasan Farouk: HiPer-FC research cluster at Cairo University, INFN-SESAME Efficient Scientific Computing School, MPI + OpenMP benchmarks and HPC coursework." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="HPC &amp; Scientific Computing | Muhammad Hasan Farouk" />
+  <meta property="og:description"
+    content="Research cluster work, the INFN-SESAME school, MPI + OpenMP benchmarks and HPC coursework." />
+  <meta property="og:url" content="https://muhammadhasanfarouk.github.io/hpc.html" />
+  <meta property="og:image" content="https://muhammadhasanfarouk.github.io/images/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://muhammadhasanfarouk.github.io/hpc.html" />
   <link rel="stylesheet" href="style.css" />
-  <link rel="icon" href="images/favicon.ico">
-  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="icon" href="images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
   <link rel="apple-touch-icon" href="images/favicon.png">
+  <meta name="theme-color" content="#000000" />
+  <script>(function(){var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('theme')==='light'){d.setAttribute('data-theme','light');}}catch(e){}})();</script>
+  <!-- Privacy-friendly visitor counts (no cookies). Dashboard: https://muhammadhasanfarouk.goatcounter.com -->
+  <script data-goatcounter="https://muhammadhasanfarouk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 
 <body>
 
   <header class="hdr">
     <div class="hdr-in">
-      <div class="logo">
-        <span>ⲘHF.</span>
-      </div>
-      <nav class="hdr-nav">
+      <a href="index.html" class="logo" aria-label="Home">ⲘHF.</a>
+      <nav class="hdr-nav" aria-label="Main">
         <a href="index.html" class="hdr-link">Home</a>
-        <a href="hpc.html" class="hdr-link active">Scientific Computing</a>
+        <a href="hpc.html" class="hdr-link active" aria-current="page">HPC</a>
+        <a href="notes.html" class="hdr-link">Notes</a>
+        <a href="files/resume.pdf" class="hdr-link" target="_blank" rel="noopener">Resume</a>
       </nav>
       <div class="hdr-right">
-        <a href="https://github.com/muhammadhasanfarouk" target="_blank" class="ver"><span
+        <a href="https://github.com/muhammadhasanfarouk" target="_blank" rel="noopener" class="ver"><span
             class="ver-dot"></span>GitHub</a>
-        <a href="https://www.linkedin.com/in/muhammad-hasan-647370326" target="_blank" class="ver"><span
+        <a href="https://www.linkedin.com/in/muhammadhasanfarouk" target="_blank" rel="noopener" class="ver"><span
             class="ver-dot"></span>LinkedIn</a>
+        <button type="button" class="ver kbd-btn" data-cmdk aria-label="Open the command menu"><kbd>Ctrl K</kbd></button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch between light and dark theme"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
       </div>
     </div>
+    <div class="progress" aria-hidden="true"></div>
   </header>
 
-  <section class="hero" style="min-height: auto; padding-top: calc(60px + var(--s6)); padding-bottom: var(--s4);">
-    <div class="hero-halo"></div>
-    <div class="hero-in" style="max-width: 800px;">
-      <h1 class="hero-id" style="font-size: clamp(2.5rem, 5vw, 4rem);">Scientific Computing &amp; HPC</h1>
-      <p class="hero-handle mono">Parallel Algorithms &bull; Cluster Architecture &bull; Low-Level Optimization</p>
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero hero--short">
+      <div class="hero-halo"></div>
+      <div class="hero-in hero-split">
+        <div>
+        <p class="eyebrow">HPC &amp; Scientific Computing</p>
+        <h1 class="hero-id">Parallel computing,<br>from the cluster up.</h1>
+        <p class="hero-lede">My interest in HPC started with two A+ courses at Cairo University, <strong>High
+            Performance Computing</strong> and <strong>Computer Organization and Architecture</strong>. It grew through
+          an internship rebuilding the faculty's research cluster and a fully funded place at the
+          <strong>INFN&ndash;SESAME</strong> school. I am now an M.Sc. student in <strong>Scientific Computing</strong>
+          at Cairo University.</p>
+        <div class="tags" style="margin-top: 1.5rem;">
+          <span class="tag">MPI</span><span class="tag">OpenMP</span><span class="tag">CUDA</span>
+          <span class="tag">Intel TBB</span><span class="tag">Slurm</span><span class="tag">Cluster infrastructure</span>
+          <span class="tag">Performance analysis</span><span class="tag">CPU &amp; GPU architecture</span>
+        </div>
+        <div class="hero-cta">
+          <a href="#hiperfc" class="btn v-outline">Cluster</a>
+          <a href="#infn" class="btn v-outline">INFN&ndash;SESAME</a>
+          <a href="#benchmarks" class="btn v-outline">Benchmarks</a>
+          <a href="#coursework" class="btn v-outline">Coursework</a>
+        </div>
+        </div>
 
-      <div class="what-lede" style="margin-top: 2rem;">
-        <p>My specialization is built on a rigorous academic foundation in <strong>Computer Architecture</strong> and
-          <strong>Scientific Computing</strong>. I have consistently achieved top-tier grades (A+) in related coursework
-          at Cairo University, driving my passion for the scalable architecture of <strong>High-Performance Computing
-            (HPC) systems</strong>. My technical focus centers on <strong>Parallel Programming</strong>,
-          <strong>Multithreading</strong>, and <strong>Cluster Administration</strong>.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="phil scroll-animate">
-    <div class="panel">
-      <div>
-        <span class="panel-num">2025 Achievement</span>
-        <h2 class="panel-h" style="font-size: clamp(1.8rem, 2vw, 2.5rem);">International School on Efficient Scientific
-          Computing</h2>
-        <div class="panel-lede">
-          <p>Selected for the prestigious INFN&ndash;SESAME International School. This intensive program focuses on
-            modern HPC architectures, parallel programming paradigms, and performance optimization for complex
-            scientific workloads in an international research environment.</p>
-          <a href="files/Muhammad Hasan INFN - SESAME.pdf" target="_blank" class="tag"
-            style="margin-top: 1rem; color: var(--ink);">View Official Nomination (PDF)</a>
+        <!-- Interactive: how the image work is split across MPI ranks and OpenMP threads -->
+        <div class="demo" id="decomp">
+          <div class="demo-head">
+            <span class="demo-title">How the work is split</span>
+            <span class="demo-note mono">interactive</span>
+          </div>
+          <canvas class="demo-canvas" width="480" height="300" role="img"
+            aria-label="Animation: an image is split into row blocks, one per MPI rank; OpenMP threads inside each rank turn their rows from colour to greyscale in parallel."></canvas>
+          <div class="demo-ctrl">
+            <div class="seg" data-key="ranks"><span class="seg-l mono">MPI ranks</span><button
+                type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button
+                type="button" data-v="4">4</button><button type="button" data-v="8">8</button></div>
+            <div class="seg" data-key="threads"><span class="seg-l mono">OpenMP threads</span><button
+                type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button
+                type="button" data-v="4">4</button></div>
+          </div>
+          <p class="demo-out mono" aria-live="polite"></p>
+          <p class="demo-foot">As in my code: <code>MPI_Scatter</code> gives each rank a block of rows,
+            <code>#pragma omp parallel for</code> splits that block between threads, and every pixel becomes
+            0.299&nbsp;R + 0.587&nbsp;G + 0.114&nbsp;B. This is an ideal model: real speedups are lower, as the
+            <a href="#benchmarks" class="txt-link">measured results</a> show.</p>
         </div>
       </div>
-      <div>
-        <img src="images/infn_school.png" alt="ESC@SESAME School" class="panel-art zoomable-img"
-          onclick="openLightbox(this)" />
-        <div style="margin-top: 1rem;">
-          <img src="images/group_photo.jpg" alt="INFN Professors & Cohort" class="panel-art zoomable-img"
-            onclick="openLightbox(this)" style="aspect-ratio: 16/9; max-height: 250px;">
+    </section>
+
+    <!-- ============ HiPer-FC ============ -->
+    <section class="sec scroll-animate" id="hiperfc">
+      <figure class="banner">
+        <div class="lab-pair">
+          <img src="images/lab_a.jpg" alt="The HPC R&amp;D Lab: shelves of workstation towers and desks by the window"
+            class="zoomable-img" loading="lazy" />
+          <img src="images/lab_b.jpg" alt="A row of workstation towers on a desk in the HPC R&amp;D Lab"
+            class="zoomable-img" loading="lazy" />
+        </div>
+        <figcaption class="caption">The HPC R&amp;D Lab, Faculty of Computing and AI</figcaption>
+      </figure>
+
+      <div class="panel panel--art-left">
+        <figure style="margin: 0;">
+          <img src="images/cluster.jpg" alt="HiPer-FC cluster nodes in the HPC R&amp;D Lab during the rebuild"
+            class="panel-art panel-art--tall zoomable-img" loading="lazy" />
+          <figcaption class="caption">HiPer-FC nodes during the rebuild, August 2025</figcaption>
+        </figure>
+        <div>
+          <span class="sec-label">Internship &middot; Jul &ndash; Sep 2025</span>
+          <h2 class="panel-h">Rebuilding the HiPer-FC cluster</h2>
+          <div class="panel-lede">
+            <p>HPC R&amp;D Intern at the HPC R&amp;D Lab, <strong>Faculty of Computing and AI, Cairo
+                University</strong>, supervised by Dr. Ahmed Shawky Moussa.</p>
+
+            <h3 class="sub-h">During the internship</h3>
+            <ul class="bul">
+              <li>Helped rebuild HiPer-FC, the lab's academic research cluster, from commodity hardware: integrated
+                five standalone workstations into one cluster and deployed <strong>Rocky Linux</strong> across the
+                nodes.</li>
+              <li>Configured SSH-based automation and <strong>MPI / OpenMP</strong> execution environments for parallel
+                applications across the compute nodes.</li>
+            </ul>
+
+            <h3 class="sub-h">After the internship</h3>
+            <ul class="bul">
+              <li>The supervisor let our team keep working in the lab, where we set up three servers for the cluster
+                with <strong>xCAT</strong> (node provisioning), <strong>FreeIPA</strong> (identity and access),
+                <strong>Slurm</strong> (scheduling) and <strong>EasyBuild</strong> (scientific software builds).</li>
+              <li>Traced failed parallel jobs across provisioning, identity management, the scheduler and the MPI
+                library.</li>
+            </ul>
+
+            <div class="tags">
+              <a href="files/intern.pdf" target="_blank" rel="noopener" class="tag highlight">Internship certificate
+                (PDF)</a>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <section class="phil scroll-animate">
-    <div class="panel" style="grid-template-columns: 1.05fr 1fr;">
-      <img src="images/cluster.jpg" alt="HiPer-FC Cluster" class="panel-art zoomable-img" onclick="openLightbox(this)"
-        style="order: -1;" />
-      <div>
-        <span class="panel-num">July 2025 &ndash; Sept 2025</span>
-        <h2 class="panel-h" style="font-size: clamp(1.8rem, 2vw, 2.5rem);">HPC R&amp;D Intern</h2>
+      <h3 class="sub-h gallery-h">After the internship: the three new servers</h3>
+      <div class="gallery">
+        <figure>
+          <img src="images/rack.jpg" alt="The three new HiPer-FC servers mounted in a rack with a network switch"
+            class="panel-art zoomable-img" loading="lazy" />
+          <figcaption class="caption">The three servers in the lab's rack</figcaption>
+        </figure>
+        <figure>
+          <img src="images/server_inside.jpg" alt="Inside one of the servers: two CPU heatsinks and rows of memory modules"
+            class="panel-art zoomable-img" loading="lazy" />
+          <figcaption class="caption">Inside one of the servers</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ INFN-SESAME ============ -->
+    <section class="sec scroll-animate" id="infn">
+      <div class="panel">
+        <div>
+          <span class="sec-label">International school &middot; 31 Jan &ndash; 6 Feb 2026</span>
+          <h2 class="panel-h">INFN&ndash;SESAME Efficient Scientific Computing School</h2>
+          <div class="panel-lede">
+            <p>Selected for a fully funded place at ESC@SESAME in Allan, Jordan: travel, registration and accommodation
+              were covered by <strong>ASREN</strong> through the EUMEDplus project. Lectures were given by INFN-CNAF
+              and CERN researchers: 25 lecture hours and 8 hands-on hours on an HPC cluster at INFN-CNAF. I passed the
+              final examination.</p>
+
+            <h3 class="sub-h">What I studied</h3>
+            <ul class="bul">
+              <li><strong>Architecture and memory:</strong> CPU pipelines and vectorisation; data layout (AoS vs SoA),
+                strided access and false sharing; profiling scientific applications for CPU and memory bottlenecks.
+              </li>
+              <li><strong>Parallel programming at three levels:</strong> Intel TBB for shared memory; MPI
+                point-to-point and collectives for clusters; CUDA (warps and divergence, coalescing, occupancy,
+                shared-memory stencils) for GPUs.</li>
+            </ul>
+
+            <div class="tags">
+              <a href="images/certificate.jpg" target="_blank" rel="noopener" class="tag highlight">Certificate</a>
+              <a href="files/Muhammad%20Hasan%20INFN%20-%20SESAME.pdf" target="_blank" rel="noopener" class="tag">Selection
+                letter (PDF)</a>
+            </div>
+          </div>
+        </div>
+        <div class="panel-stack">
+          <figure style="margin: 0;">
+            <img src="images/group_photo.jpg" alt="ESC@SESAME 2026 participants and lecturers at SESAME, Jordan"
+              class="panel-art zoomable-img" loading="lazy" />
+            <figcaption class="caption">Participants and lecturers, SESAME, February 2026</figcaption>
+          </figure>
+          <div class="panel-pair">
+            <figure>
+              <img src="images/certificate.jpg" alt="ESC@SESAME certificate of attendance and final examination"
+                class="panel-art panel-art--doc zoomable-img" loading="lazy" />
+              <figcaption class="caption">Certificate: exam passed</figcaption>
+            </figure>
+            <figure>
+              <img src="images/sesame_room.jpg" alt="A friend sitting in a SESAME seminar room under an Albert Einstein quote"
+                class="panel-art zoomable-img" loading="lazy" style="object-position: center 55%;" />
+              <figcaption class="caption">A friend between sessions at SESAME</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BENCHMARKS ============ -->
+    <section class="sec scroll-animate" id="benchmarks">
+      <div class="sec-head">
+        <div>
+          <span class="sec-label">Project &middot; 2026</span>
+          <h2 class="sec-h">Parallel Image Processing: sequential vs MPI + OpenMP</h2>
+        </div>
+        <a href="https://github.com/muhammadhasanfarouk/Image-Parallel-Processing" target="_blank" rel="noopener"
+          class="txt-link">Code and full results on GitHub &rarr;</a>
+      </div>
+
+      <div class="bench">
         <div class="panel-lede">
-          <p><strong>Faculty of Computers &amp; AI, Cairo University (FCAI-CU)</strong><br>
-            Worked within the HPC Research Lab under Dr. Ahmed Shawky Moussa. Focus: Infrastructure modernization,
-            system stability, and research workload optimization.</p>
-          <ul style="padding-left: 1rem; color: var(--ink-muted); font-size: 0.95rem;">
-            <li><strong>HiPer-FC Cluster Rebuild:</strong> Co-led the rebuild and optimization of the HiPer-FC HPC
-              cluster, restoring operational stability for research workloads.</li>
-            <li><strong>Infrastructure Deployment:</strong> Designed and deployed a secure multi-node lab environment
-              using SSH-based access control.</li>
-            <li><strong>System Optimization:</strong> Analyzed system performance bottlenecks and applied
-              hardware/software tuning to improve efficiency for compute-intensive tasks.</li>
+          <p>Data-parallel image operations (blending, brightness on greyscale and RGB images, and colour-to-greyscale
+            as a weighted sum of R, G and B), written in sequential C and as a hybrid <strong>MPI + OpenMP</strong>
+            version: row blocks are scattered across 8 MPI ranks, with OpenMP threads inside each rank.</p>
+          <h3 class="sub-h">Method</h3>
+          <ul class="bul">
+            <li>1K&sup2;, 10K&sup2; and 20K&sup2; images; five runs per configuration, median reported.</li>
+            <li>Computation timed with <code>MPI_Wtime</code>, reduced with <code>MPI_MAX</code> across ranks.</li>
+            <li>8-core / 16-thread laptop CPU, Fedora, Open MPI 5.</li>
           </ul>
-          <a href="files/intern.pdf" target="_blank" class="tag" style="margin-top: 1rem; color: var(--ink);">View
-            Internship Certificate (PDF)</a>
+          <h3 class="sub-h">What I learned</h3>
+          <ul class="bul">
+            <li>Requesting more threads than logical CPUs gave diminishing returns.</li>
+            <li>Reversing the loop order slowed the runs by 2.3&ndash;2.9&times;, consistent with poorer cache
+              locality. <a href="notes-loop-order.html" class="txt-link">I wrote about why &rarr;</a></li>
+            <li>Next step: a CUDA version for the GPU.</li>
+          </ul>
+        </div>
+
+        <div class="chart scroll-animate" id="bench-chart">
+          <div class="chart-ctrl">
+            <div class="seg" data-key="set"><span class="seg-l mono">Image</span><button type="button"
+                data-v="1k">1K&sup2;</button><button type="button" data-v="10k">10K&sup2;</button><button
+                type="button" data-v="20k">20K&sup2;</button><button type="button" data-v="20kr">20K&sup2;
+                reversed</button></div>
+            <div class="seg" data-key="metric"><span class="seg-l mono">Show</span><button type="button"
+                data-v="time">Time</button><button type="button" data-v="speedup">Speedup</button></div>
+          </div>
+          <div class="chart-rows" role="list"></div>
+          <p class="chart-detail mono" aria-live="polite"></p>
+          <p class="chart-legend">Median of five runs, from the project README. Rows are MPI ranks &times; OpenMP
+            threads per rank; &ldquo;&gt;16&rdquo; marks runs that request more threads than the CPU's 16 logical
+            cores. Hover or tap a row for details.</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- ============ COURSEWORK ============ -->
+    <section class="sec scroll-animate" id="coursework">
+      <div class="sec-head">
+        <div>
+          <span class="sec-label">Coursework</span>
+          <h2 class="sec-h">B.Sc. Computer Science, Cairo University</h2>
+        </div>
+        <p class="sec-note">Faculty of Computing and AI, taught in English. Now continuing with an M.Sc. in Scientific
+          Computing.</p>
+      </div>
+      <div class="courses">
+        <div class="course">High Performance Computing <span class="grade">A+</span></div>
+        <div class="course">Computer Organization &amp; Architecture <span class="grade">A+</span></div>
+        <div class="course">Computation Theory <span class="grade">A+</span></div>
+        <div class="course">Information Theory &amp; Data Compression <span class="grade">A+</span></div>
+        <div class="course">Probability &amp; Statistics 2 <span class="grade">A+</span></div>
+        <div class="course">Data Structures <span class="grade">A</span></div>
+        <div class="course">Concepts of Programming Languages <span class="grade">A</span></div>
+        <div class="course">Algorithms Analysis &amp; Design</div>
+        <div class="course">Operating Systems &middot; Advanced OS</div>
+        <div class="course">Compilers</div>
+        <div class="course">Cloud Computing</div>
+        <div class="course">Mathematics 1&ndash;3 &middot; Discrete Math</div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="sec scroll-animate">
+      <div class="band">
+        <div>
+          <h2 class="band-h">Research interests</h2>
+          <p>Parallel programming (MPI, OpenMP, CUDA), HPC cluster infrastructure, CPU and GPU architecture,
+            performance analysis, distributed systems and efficient systems for scientific and AI workloads.</p>
+        </div>
+        <div class="hero-cta">
+          <a href="mailto:muhammadhasanfarouk@gmail.com" class="btn v-solid">Email Me</a>
+          <a href="files/resume.pdf" target="_blank" rel="noopener" class="btn v-outline">Resume</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer class="ftr">
     <div class="ftr-top">
       <div>
-        <p class="ftr-tag">Backend Engineer &bull; HPC Specialist</p>
+        <p class="ftr-tag">Muhammad Hasan Farouk</p>
+        <p class="ftr-sub">Software &amp; DevOps Engineer &middot; HPC &middot; Giza, Egypt</p>
       </div>
       <div class="ftr-cols">
         <div class="ftr-col">
           <p class="ftr-head">Navigation</p>
           <ul>
             <li><a href="index.html" class="ftr-link">Home</a></li>
-            <li><a href="hpc.html" class="ftr-link">Scientific Computing</a></li>
-            <li><a href="files/resume.pdf" class="ftr-link" target="_blank">Resume</a></li>
+            <li><a href="hpc.html" class="ftr-link">HPC &amp; Scientific Computing</a></li>
+            <li><a href="notes.html" class="ftr-link">Notes</a></li>
+            <li><a href="files/resume.pdf" class="ftr-link" target="_blank" rel="noopener">Resume (PDF)</a></li>
           </ul>
         </div>
         <div class="ftr-col">
-          <p class="ftr-head">Socials</p>
+          <p class="ftr-head">Contact</p>
           <ul>
-            <li><a href="https://github.com/muhammadhasanfarouk" target="_blank" class="ftr-link">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/muhammad-hasan-647370326" target="_blank"
-                class="ftr-link">LinkedIn</a></li>
             <li><a href="mailto:muhammadhasanfarouk@gmail.com" class="ftr-link">Email</a></li>
+            <li><a href="https://github.com/muhammadhasanfarouk" target="_blank" rel="noopener"
+                class="ftr-link">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/muhammadhasanfarouk" target="_blank" rel="noopener"
+                class="ftr-link">LinkedIn</a></li>
           </ul>
         </div>
       </div>
     </div>
     <div class="ftr-bottom">
-      <p class="mono">&copy; 2025 Muhammad Hasan Farouk</p>
+      <p class="mono">&copy; <span data-year>2026</span> Muhammad Hasan Farouk</p>
+      <p class="mono">Press <kbd>Ctrl K</kbd> to jump anywhere</p>
     </div>
   </footer>
 
-  <div id="lightbox" onclick="closeLightbox()">
-    <img id="lightbox-img" src="" alt="Full Screen View">
+  <div id="lightbox" role="dialog" aria-label="Image viewer">
+    <img id="lightbox-img" src="" alt="">
   </div>
 
-  <script>
-    function openLightbox(element) {
-      const lightbox = document.getElementById('lightbox');
-      const lightboxImg = document.getElementById('lightbox-img');
-
-      lightboxImg.src = element.src;
-      lightbox.style.display = 'flex';
-    }
-
-    function closeLightbox() {
-      document.getElementById('lightbox').style.display = 'none';
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in-view');
-        }
-      });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.scroll-animate').forEach((el) => {
-      observer.observe(el);
-    });
-  </script>
-
+  <script src="script.js"></script>
 </body>
 
 </html>

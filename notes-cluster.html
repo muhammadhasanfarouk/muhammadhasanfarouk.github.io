@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How a small research cluster fits together | Muhammad Hasan Farouk</title>
+  <meta name="description" content="Provisioning, identity, scheduling and software builds: how the layers of a small university research cluster fit together, and where a failed parallel job can come from." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How a small research cluster fits together | Muhammad Hasan Farouk" />
+  <meta property="og:description" content="Provisioning, identity, scheduling and software builds: how the layers of a small university research cluster fit together, and where a failed parallel job can come from." />
+  <meta property="og:url" content="https://muhammadhasanfarouk.github.io/notes-cluster.html" />
+  <meta property="og:image" content="https://muhammadhasanfarouk.github.io/images/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://muhammadhasanfarouk.github.io/notes-cluster.html" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="apple-touch-icon" href="images/favicon.png">
+  <meta name="theme-color" content="#000000" />
+  <script>(function(){var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('theme')==='light'){d.setAttribute('data-theme','light');}}catch(e){}})();</script>
+  <!-- Privacy-friendly visitor counts (no cookies). Dashboard: https://muhammadhasanfarouk.goatcounter.com -->
+  <script data-goatcounter="https://muhammadhasanfarouk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+
+  <header class="hdr">
+    <div class="hdr-in">
+      <a href="index.html" class="logo" aria-label="Home">ⲘHF.</a>
+      <nav class="hdr-nav" aria-label="Main">
+        <a href="index.html" class="hdr-link">Home</a>
+        <a href="hpc.html" class="hdr-link">HPC</a>
+        <a href="notes.html" class="hdr-link active" aria-current="page">Notes</a>
+        <a href="files/resume.pdf" class="hdr-link" target="_blank" rel="noopener">Resume</a>
+      </nav>
+      <div class="hdr-right">
+        <a href="https://github.com/muhammadhasanfarouk" target="_blank" rel="noopener" class="ver"><span
+            class="ver-dot"></span>GitHub</a>
+        <a href="https://www.linkedin.com/in/muhammadhasanfarouk" target="_blank" rel="noopener" class="ver"><span
+            class="ver-dot"></span>LinkedIn</a>
+        <button type="button" class="ver kbd-btn" data-cmdk aria-label="Open the command menu"><kbd>Ctrl K</kbd></button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch between light and dark theme"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      </div>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <article class="article">
+      <p class="article-meta">December 2026 &middot; 5 min read &middot; Linux, Slurm, MPI</p>
+      <h1>How a small research cluster fits together</h1>
+      <p class="lede">In summer 2025 I helped rebuild HiPer-FC, the research cluster of the HPC R&amp;D Lab at my
+        faculty. After the internship, the team and I kept working on it with three new servers. This is the map of
+        the pieces that I wish I had on day one.</p>
+
+      <h2>Where we started</h2>
+      <p>The first version joined five standalone workstations into one cluster. We installed Rocky Linux on every
+        node, set up SSH-based automation so that one command could run across all nodes, and configured MPI and
+        OpenMP so parallel programs could use the whole machine.</p>
+      <p>That works for a handful of nodes, but every new node or new user means manual steps on each machine, and
+        small differences between nodes creep in.</p>
+
+      <h2>The layers</h2>
+      <p>The setup on the new servers splits the work into layers, each handled by one tool:</p>
+      <table>
+        <thead><tr><th>Layer</th><th>Tool</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>Provisioning</td><td>xCAT</td><td>Installs and configures the operating system on nodes from a
+              central management node, so every node is built the same way.</td></tr>
+          <tr><td>Identity</td><td>FreeIPA</td><td>One central directory of users and groups, so a person has the
+              same account, with the same user ID, on every node.</td></tr>
+          <tr><td>Scheduling</td><td>Slurm</td><td>Users submit jobs; Slurm decides which nodes and cores run them,
+              and when.</td></tr>
+          <tr><td>Software</td><td>EasyBuild</td><td>Builds compilers, MPI libraries and scientific software in a
+              repeatable way and makes them available as modules.</td></tr>
+          <tr><td>Program</td><td>MPI / OpenMP</td><td>The user's parallel code, running on top of all of the
+              above.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>When a parallel job fails</h2>
+      <p>Part of my work was tracing failed parallel jobs. A failure that shows up as an MPI error does not always
+        start in MPI: it can come from any layer underneath. So I go from the bottom up:</p>
+      <ol>
+        <li><strong>Provisioning:</strong> was every node the job used built the same way as the others?</li>
+        <li><strong>Identity:</strong> does the user exist on every node the job landed on, with the same user and
+          group IDs?</li>
+        <li><strong>Scheduler:</strong> did Slurm give the job the nodes and cores I expected? The job's state and
+          logs answer this.</li>
+        <li><strong>Software:</strong> does every node load the same MPI library and the same modules?</li>
+        <li><strong>Program:</strong> only after all of that, the code itself.</li>
+      </ol>
+
+      <h2>What I took from it</h2>
+      <ul>
+        <li>A cluster is a set of systems that have to agree with each other. Many problems are disagreements between
+          layers, such as a different user ID or library version on one node, not bugs in the program.</li>
+        <li>Building nodes by hand does not scale. Automating the build from the start is what keeps nodes
+          identical.</li>
+        <li>Knowing the layers turns "MPI is broken" into a short list of concrete questions.</li>
+      </ul>
+
+      <div class="article-foot">
+        <a href="hpc.html#hiperfc" class="txt-link">The HiPer-FC section on my HPC page &rarr;</a>
+        <a href="notes.html" class="txt-link">&larr; All notes</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="ftr">
+    <div class="ftr-top">
+      <div>
+        <p class="ftr-tag">Muhammad Hasan Farouk</p>
+        <p class="ftr-sub">Software &amp; DevOps Engineer &middot; HPC &middot; Giza, Egypt</p>
+      </div>
+      <div class="ftr-cols">
+        <div class="ftr-col">
+          <p class="ftr-head">Navigation</p>
+          <ul>
+            <li><a href="index.html" class="ftr-link">Home</a></li>
+            <li><a href="hpc.html" class="ftr-link">HPC &amp; Scientific Computing</a></li>
+            <li><a href="notes.html" class="ftr-link">Notes</a></li>
+            <li><a href="files/resume.pdf" class="ftr-link" target="_blank" rel="noopener">Resume (PDF)</a></li>
+          </ul>
+        </div>
+        <div class="ftr-col">
+          <p class="ftr-head">Contact</p>
+          <ul>
+            <li><a href="mailto:muhammadhasanfarouk@gmail.com" class="ftr-link">Email</a></li>
+            <li><a href="https://github.com/muhammadhasanfarouk" target="_blank" rel="noopener"
+                class="ftr-link">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/muhammadhasanfarouk" target="_blank" rel="noopener"
+                class="ftr-link">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="ftr-bottom">
+      <p class="mono">&copy; <span data-year>2026</span> Muhammad Hasan Farouk</p>
+      <p class="mono">Press <kbd>Ctrl K</kbd> to jump anywhere</p>
+    </div>
+  </footer>
+
+  <div id="lightbox" role="dialog" aria-label="Image viewer">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
